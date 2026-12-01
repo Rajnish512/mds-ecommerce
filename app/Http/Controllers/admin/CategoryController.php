@@ -3,68 +3,91 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Support\ImageUpload;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        return view('admin.categories.index');
+        $search = trim((string) $request->query('q', ''));
+        $categories = Category::withCount('products')
+            ->when($search !== '', fn ($q) => $q->where('name', 'like', "%{$search}%"))
+            ->ordered()->paginate(20)->withQueryString();
+
+        return view('admin.categories.index', compact('categories', 'search'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('admin.categories.create');
+        return view('admin.categories.create', ['category' => new Category(['status' => 1, 'sort_order' => 0])]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $credentials = $request->validate([
-        'name' => 'required',
-        'slug' => 'required',
-        'status' => 'required',
+        $data = $this->validated($request);
+        if ($request->hasFile('image')) {
+            $data['image'] = ImageUpload::store($request->file('image'), 'categories');
+        }
+        Category::create($data);
+
+        return redirect()->route('categories.index')->with('success', 'Category created.');
+    }
+
+    public function show(Category $category)
+    {
+        return redirect()->route('categories.edit', $category);
+    }
+
+    public function edit(Category $category)
+    {
+        return view('admin.categories.edit', compact('category'));
+    }
+
+    public function update(Request $request, Category $category)
+    {
+        $data = $this->validated($request, $category);
+        if ($request->hasFile('image')) {
+            ImageUpload::delete($category->image);
+            $data['image'] = ImageUpload::store($request->file('image'), 'categories');
+        } elseif ($request->boolean('remove_image')) {
+            ImageUpload::delete($category->image);
+            $data['image'] = null;
+        }
+        $category->update($data);
+
+        return redirect()->route('categories.index')->with('success', 'Category updated.');
+    }
+
+    public function destroy(Category $category)
+    {
+        if ($category->products()->exists()) {
+            return back()->with('error', 'This category still has products. Move or delete them first, or hide the category instead.');
+        }
+        ImageUpload::delete($category->image);
+        $category->delete();
+
+        return redirect()->route('categories.index')->with('success', 'Category deleted.');
+    }
+
+    private function validated(Request $request, ?Category $category = null): array
+    {
+        $request->merge(['slug' => Str::slug($request->input('slug') ?: $request->input('name'))]);
+
+        $data = $request->validate([
+            'name' => 'required|string|max:100',
+            'slug' => ['required', 'string', 'max:120', Rule::unique('categories', 'slug')->ignore($category?->id)],
+            'description' => 'nullable|string|max:1000',
+            'status' => 'required|in:0,1',
+            'sort_order' => 'nullable|integer|min:0|max:9999',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         ]);
-        return view('admin.categories.index');
-    }
+        unset($data['image']);
+        $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        return view('admin.categories.create');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        return view('admin.categories.edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        return view('admin.categories.index');
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        return view('admin.categories.index');
+        return $data;
     }
 }

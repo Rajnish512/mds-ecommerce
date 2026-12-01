@@ -1,219 +1,61 @@
 @extends('admin.sections.layout')
+@section('title', 'Products')
+@section('heading', 'Products')
+@section('actions')<a href="{{ route('products.create') }}" class="btn btn-primary"><i class="fas fa-plus mr-1"></i> New product</a>@endsection
+
 @section('content')
-<div class="content-wrapper">
-				<!-- Content Header (Page header) -->
-				<section class="content-header">					
-					<div class="container-fluid my-2">
-						<div class="row mb-2">
-							<div class="col-sm-6">
-								<h1>Products</h1>
-							</div>
-							<div class="col-sm-6 text-right">
-								<a href="create-product.html" class="btn btn-primary">New Product</a>
-							</div>
-						</div>
-					</div>
-					<!-- /.container-fluid -->
-				</section>
-				<!-- Main content -->
-				<section class="content">
-					<!-- Default box -->
-					<div class="container-fluid">
-						<div class="card">
-							<div class="card-header">
-								<div class="card-tools">
-									<div class="input-group input-group" style="width: 250px;">
-										<input type="text" name="table_search" class="form-control float-right" placeholder="Search">
-					
-										<div class="input-group-append">
-										  <button type="submit" class="btn btn-default">
-											<i class="fas fa-search"></i>
-										  </button>
-										</div>
-									  </div>
-								</div>
-							</div>
-							<div class="card-body table-responsive p-0">								
-								<table class="table table-hover text-nowrap">
-									<thead>
-										<tr>
-											<th width="60">ID</th>
-											<th width="80"></th>
-											<th>Product</th>
-											<th>Price</th>
-											<th>Qty</th>
-											<th>SKU</th>
-											<th width="100">Status</th>
-											<th width="100">Action</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>1</td>
-											<td><img src="img/product-1.jpg" class="img-thumbnail" width="50" ></td>
-											<td><a href="#">Dummy Product Title</a></td>
-											<td>$100</td>
-											<td>10 left in Stock</td>
-											<td>UGG-BB-PUR-06</td>											
-											<td>
-												<svg class="text-success-500 h-6 w-6 text-success" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-													<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-												</svg>
-											</td>
-											<td>
-												<a href="#">
-													<svg class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
-													</svg>
-												</a>
-												<a href="#" class="text-danger w-4 h-4 mr-1">
-													<svg wire:loading.remove.delay="" wire:target="" class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path	ath fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-												  	</svg>
-												</a>
-											</td>
-										</tr>
-										<tr>
-											<td>2</td>
-											<td><img src="img/product-1.jpg" class="img-thumbnail" width="50" ></td>
-											<td><a href="#">Dummy Product Title</a></td>
-											<td>$100</td>
-											<td>10 left in Stock</td>
-											<td>UGG-BB-PUR-07</td>
-											<td>
-												<svg class="text-success-500 h-6 w-6 text-success" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-													<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-												</svg>
-											</td>
-											<td>
-												<a href="#">
-													<svg class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
-													</svg>
-												</a>
-												<a href="#" class="text-danger w-4 h-4 mr-1">
-													<svg wire:loading.remove.delay="" wire:target="" class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path	ath fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-												  	</svg>
-												</a>
-											</td>
-										</tr>
-										<tr>
-											<td>3</td>
-											<td><img src="img/product-1.jpg" class="img-thumbnail" width="50" ></td>
-											<td><a href="#">Dummy Product Title</a></td>
-											<td>$100</td>
-											<td>10 left in Stock</td>
-											<td>UGG-BB-PUR-08</td>
-											<td>
-												<svg class="text-success-500 h-6 w-6 text-success" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-													<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-												</svg>
-											</td>
-											<td>
-												<a href="#">
-													<svg class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
-													</svg>
-												</a>
-												<a href="#" class="text-danger w-4 h-4 mr-1">
-													<svg wire:loading.remove.delay="" wire:target="" class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path	ath fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-												  	</svg>
-												</a>
-											</td>
-										</tr>
-										<tr>
-											<td>4</td>
-											<td><img src="img/product-1.jpg" class="img-thumbnail" width="50" ></td>
-											<td><a href="#">Dummy Product Title</a></td>
-											<td>$100</td>
-											<td>10 left in Stock</td>
-											<td>UGG-BB-PUR-09</td>
-											<td>
-												<svg class="text-success-500 h-6 w-6 text-success" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-													<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-												</svg>
-											</td>
-											<td>
-												<a href="#">
-													<svg class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
-													</svg>
-												</a>
-												<a href="#" class="text-danger w-4 h-4 mr-1">
-													<svg wire:loading.remove.delay="" wire:target="" class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path	ath fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-												  	</svg>
-												</a>
-											</td>
-										</tr>
-										<tr>
-											<td>5</td>
-											<td><img src="img/product-1.jpg" class="img-thumbnail" width="50" ></td>
-											<td><a href="#">Dummy Product Title</a></td>
-											<td>$100</td>
-											<td>10 left in Stock</td>
-											<td>UGG-BB-PUR-10</td>
-											<td>
-												<svg class="text-success-500 h-6 w-6 text-success" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-													<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-												</svg>
-											</td>
-											<td>
-												<a href="#">
-													<svg class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
-													</svg>
-												</a>
-												<a href="#" class="text-danger w-4 h-4 mr-1">
-													<svg wire:loading.remove.delay="" wire:target="" class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path	ath fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-												  	</svg>
-												</a>
-											</td>
-										</tr>
-                                        <tr>
-											<td>6</td>
-											<td><img src="img/product-1.jpg" class="img-thumbnail" width="50" ></td>
-											<td><a href="#">Dummy Product Title</a></td>
-											<td>$100</td>
-											<td>10 left in Stock</td>
-											<td>UGG-BB-PUR-12</td>
-											<td>
-												<svg class="text-success-500 h-6 w-6 text-success" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-													<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-												</svg>
-											</td>
-											<td>
-												<a href="#">
-													<svg class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path>
-													</svg>
-												</a>
-												<a href="#" class="text-danger w-4 h-4 mr-1">
-													<svg wire:loading.remove.delay="" wire:target="" class="filament-link-icon w-4 h-4 mr-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-														<path	ath fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-												  	</svg>
-												</a>
-											</td>
-										</tr>
-									</tbody>
-								</table>										
-							</div>
-							<div class="card-footer clearfix">
-								<ul class="pagination pagination m-0 float-right">
-								  <li class="page-item"><a class="page-link" href="#">«</a></li>
-								  <li class="page-item"><a class="page-link" href="#">1</a></li>
-								  <li class="page-item"><a class="page-link" href="#">2</a></li>
-								  <li class="page-item"><a class="page-link" href="#">3</a></li>
-								  <li class="page-item"><a class="page-link" href="#">»</a></li>
-								</ul>
-							</div>
-						</div>
-					</div>
-					<!-- /.card -->
-				</section>
-				<!-- /.content -->
-			</div>
+<div class="card">
+	<div class="card-header">
+		<form method="get" class="form-inline">
+			<input type="search" name="q" value="{{ $search }}" class="form-control mr-2 mb-1" placeholder="Search name or SKU">
+			<select name="category" class="form-control mr-2 mb-1">
+				<option value="">All categories</option>
+				@foreach($categories as $c)<option value="{{ $c->id }}" @selected((string) $categoryId === (string) $c->id)>{{ $c->name }}</option>@endforeach
+			</select>
+			<select name="stock" class="form-control mr-2 mb-1">
+				<option value="">Any stock</option>
+				<option value="low" @selected($stock === 'low')>Low (5 or fewer)</option>
+				<option value="out" @selected($stock === 'out')>Out of stock</option>
+			</select>
+			<button class="btn btn-default mb-1">Filter</button>
+			@if($search !== '' || $categoryId || $stock)<a href="{{ route('products.index') }}" class="btn btn-link mb-1">Clear</a>@endif
+		</form>
+	</div>
+	<div class="card-body p-0 table-responsive">
+		<table class="table table-hover mb-0">
+			<thead><tr><th style="width:64px"></th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th class="text-right">Actions</th></tr></thead>
+			<tbody>
+			@forelse($products as $product)
+				<tr>
+					<td>@if($product->image)<img src="{{ $product->imageUrl() }}" class="thumb-sm" alt="">@else<span class="thumb-sm">{{ mb_strtoupper(mb_substr($product->name, 0, 2)) }}</span>@endif</td>
+					<td>
+						<a href="{{ route('products.edit', $product) }}"><strong>{{ $product->name }}</strong></a>
+						@if($product->is_featured)<span class="badge badge-warning ml-1">Featured</span>@endif
+						@if($product->sku)<br><small class="text-muted">SKU {{ $product->sku }}</small>@endif
+					</td>
+					<td>{{ $product->category->name }}</td>
+					<td>@inr($product->price)@if($product->compare_price)<br><small class="text-muted"><s>@inr($product->compare_price)</s></small>@endif</td>
+					<td>
+						@if($product->stock === 0)<span class="badge badge-danger">Out</span>
+						@elseif($product->stock <= 5)<span class="badge badge-warning">{{ $product->stock }}</span>
+						@else {{ $product->stock }} @endif
+					</td>
+					<td>@if($product->status)<span class="badge badge-success">Visible</span>@else<span class="badge badge-secondary">Hidden</span>@endif</td>
+					<td class="text-right text-nowrap">
+						@if($product->status)<a href="{{ route('product.show', $product) }}" target="_blank" rel="noopener" class="btn btn-sm btn-default" title="View in store"><i class="fas fa-eye"></i></a>@endif
+						<a href="{{ route('products.edit', $product) }}" class="btn btn-sm btn-info" title="Edit"><i class="fas fa-pen"></i></a>
+						<form action="{{ route('products.destroy', $product) }}" method="post" class="d-inline" data-confirm="Delete “{{ $product->name }}”? Products with orders are hidden instead.">
+							@csrf @method('DELETE')
+							<button class="btn btn-sm btn-danger" title="Delete"><i class="fas fa-trash"></i></button>
+						</form>
+					</td>
+				</tr>
+			@empty
+				<tr><td colspan="7" class="text-center text-muted py-5">No products found. <a href="{{ route('products.create') }}">Add a product</a>.</td></tr>
+			@endforelse
+			</tbody>
+		</table>
+	</div>
+	@if($products->hasPages())<div class="card-footer">{{ $products->links('pagination::bootstrap-4') }}</div>@endif
+</div>
 @endsection

@@ -3,114 +3,93 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="csrf-token" content="{{ csrf_token() }}" />
-		<title>Laravel Shop :: Administrative Panel</title>
-		<!-- Google Font: Source Sans Pro -->
+		<meta name="csrf-token" content="{{ csrf_token() }}">
+		<meta name="robots" content="noindex">
+		<title>@yield('title', 'Admin') | {{ config('store.name') }} Admin</title>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
-		<!-- Font Awesome -->
-		<link rel="stylesheet" href="/public/admin-assets/plugins/fontawesome-free/css/all.min.css">
-		<!-- Theme style -->
-		<link rel="stylesheet" href="/public/admin-assets/css/adminlte.min.css">
-		<link rel="stylesheet" href="/public/admin-assets/css/custom.css">
+		<link rel="stylesheet" href="{{ asset('admin-assets/plugins/fontawesome-free/css/all.min.css') }}">
+		<link rel="stylesheet" href="{{ asset('admin-assets/css/adminlte.min.css') }}">
+		<link rel="stylesheet" href="{{ asset('admin-assets/css/custom.css') }}">
+		<style>
+			.thumb-sm { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: #eef1f5; display: inline-grid; place-items: center; font-weight: 700; color: #6c757d; font-size: .8rem; }
+			.table td, .table th { vertical-align: middle; }
+			.badge-status-pending { background: #ffc107; color: #1f2d3d; }
+			.badge-status-confirmed { background: #17a2b8; color: #fff; }
+			.badge-status-shipped { background: #007bff; color: #fff; }
+			.badge-status-delivered { background: #28a745; color: #fff; }
+			.badge-status-cancelled { background: #6c757d; color: #fff; }
+		</style>
 	</head>
 	<body class="hold-transition sidebar-mini">
-		<!-- Site wrapper -->
 		<div class="wrapper">
-			<!-- Navbar -->
 			<nav class="main-header navbar navbar-expand navbar-white navbar-light">
-				<!-- Right navbar links -->
 				<ul class="navbar-nav">
 					<li class="nav-item">
-					  	<a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
-					</li>					
-				</ul>
-				<div class="navbar-nav pl-2">
-					<!-- <ol class="breadcrumb p-0 m-0 bg-white">
-						<li class="breadcrumb-item active">Dashboard</li>
-					</ol> -->
-				</div>
-				
-				<ul class="navbar-nav ml-auto">
-					<li class="nav-item">
-						<a class="nav-link" data-widget="fullscreen" href="#" role="button">
-							<i class="fas fa-expand-arrows-alt"></i>
-						</a>
+						<a class="nav-link" data-widget="pushmenu" href="#" role="button" aria-label="Toggle menu"><i class="fas fa-bars"></i></a>
 					</li>
+					<li class="nav-item d-none d-sm-inline-block">
+						<a href="{{ route('home') }}" class="nav-link" target="_blank" rel="noopener">View store <i class="fas fa-external-link-alt ml-1" style="font-size:.75rem"></i></a>
+					</li>
+				</ul>
+				<ul class="navbar-nav ml-auto">
 					<li class="nav-item dropdown">
-						<a class="nav-link p-0 pr-3" data-toggle="dropdown" href="#">
-							<img src="/public/admin-assets/img/avatar5.png" class='img-circle elevation-2' width="40" height="40" alt="">
+						<a class="nav-link" data-toggle="dropdown" href="#">
+							<i class="fas fa-user-circle mr-1"></i> {{ auth('admin')->user()->name }}
 						</a>
-						<div class="dropdown-menu dropdown-menu-lg dropdown-menu-right p-3">
-							<h4 class="h4 mb-0"><strong>Mohit Singh</strong></h4>
-							<div class="mb-3">example@example.com</div>
+						<div class="dropdown-menu dropdown-menu-right p-3">
+							<strong>{{ auth('admin')->user()->name }}</strong>
+							<div class="text-muted mb-2">{{ auth('admin')->user()->email }}</div>
 							<div class="dropdown-divider"></div>
-							<a href="#" class="dropdown-item">
-								<i class="fas fa-user-cog mr-2"></i> Settings								
-							</a>
-							<div class="dropdown-divider"></div>
-							<a href="#" class="dropdown-item">
-								<i class="fas fa-lock mr-2"></i> Change Password
-							</a>
-							<div class="dropdown-divider"></div>
-							<a href="#" class="dropdown-item text-danger">
-								<i class="fas fa-sign-out-alt mr-2"></i> Logout							
-							</a>							
+							<form action="{{ route('admin.logout') }}" method="post">
+								@csrf
+								<button type="submit" class="dropdown-item text-danger px-0"><i class="fas fa-sign-out-alt mr-2"></i> Log out</button>
+							</form>
 						</div>
 					</li>
 				</ul>
 			</nav>
-			<!-- /.navbar -->
-			<!-- Main Sidebar Container -->
 			@include('admin.sections.sidebar')
-			<!-- Content Wrapper. Contains page content -->
-			@yield('content')
-			<!-- /.content-wrapper -->
+			<div class="content-wrapper">
+				<section class="content-header">
+					<div class="container-fluid my-2">
+						<div class="row mb-2 align-items-center">
+							<div class="col-sm-6"><h1>@yield('heading')</h1></div>
+							<div class="col-sm-6 text-sm-right">@yield('actions')</div>
+						</div>
+					</div>
+				</section>
+				<section class="content">
+					<div class="container-fluid">
+						@include('admin.message')
+						@yield('content')
+					</div>
+				</section>
+			</div>
 			<footer class="main-footer">
-				
-				<strong>Copyright &copy; 2014-2022 AmazingShop All rights reserved.
+				<strong>&copy; {{ date('Y') }} Mishra Digital Solutions.</strong>
 			</footer>
-			
 		</div>
-		<!-- ./wrapper -->
-		<!-- jQuery -->
-		<script src="/public/admin-assets/plugins/jquery/jquery.min.js"></script>
-		<!-- Bootstrap 4 -->
-		<script src="/public/admin-assets/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-		<!-- AdminLTE App -->
-		<script src="/public/admin-assets/js/adminlte.min.js"></script>
-		<!-- AdminLTE for demo purposes -->
-		<script src="/public/admin-assets/js/demo.js"></script>
-		<script src="/public/admin-assets/plugins/summernote/summernote-bs4.min.js"></script>
-        <script src="/public/admin-assets/plugins/dropzone/dropzone.js"></script>
-        <script>
-        $.ajaxSetup({
-	    headers: {
-	        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-	    }
-});
-</script>
+		<script src="{{ asset('admin-assets/plugins/jquery/jquery.min.js') }}"></script>
+		<script src="{{ asset('admin-assets/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+		<script src="{{ asset('admin-assets/js/adminlte.min.js') }}"></script>
+		<script>
+			// Confirm before destructive actions.
+			document.addEventListener('submit', function (e) {
+				var msg = e.target.getAttribute('data-confirm');
+				if (msg && !window.confirm(msg)) { e.preventDefault(); }
+			});
+			// Auto-fill slug from name until the slug is edited by hand.
+			(function () {
+				var name = document.getElementById('name'), slug = document.getElementById('slug');
+				if (!name || !slug) return;
+				var touched = slug.value !== '';
+				slug.addEventListener('input', function () { touched = true; });
+				name.addEventListener('input', function () {
+					if (touched) return;
+					slug.value = name.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+				});
+			})();
+		</script>
 		@yield('script')
-        <script>
-            Dropzone.autoDiscover = false;    
-            $(function () {
-                // Summernote
-                $('.summernote').summernote({
-                    height: '300px'
-                });
-               
-                const dropzone = $("#image").dropzone({ 
-                    url:  "create-product.html",
-                    maxFiles: 5,
-                    addRemoveLinks: true,
-                    acceptedFiles: "image/jpeg,image/png,image/gif",
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')
-                    }, success: function(file, response){
-                        $("#image_id").val(response.id);
-                    }
-                });
-
-            });
-        </script>
 	</body>
 </html>

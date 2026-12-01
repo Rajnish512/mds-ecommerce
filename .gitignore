@@ -21,3 +21,9 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+
+/storage/framework/views/*
+/storage/framework/sessions/*
+/storage/framework/cache/*
+/storage/logs/*
+/public/uploads
