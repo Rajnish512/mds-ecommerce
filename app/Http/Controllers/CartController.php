@@ -30,7 +30,7 @@ class CartController extends Controller
         $qty = (int) ($data['quantity'] ?? 1);
 
         if (! $product->inStock()) {
-            return back()->with('error', "{$product->name} is out of stock.");
+            return $this->reply($request, "{$product->name} is out of stock.", false);
         }
 
         $already = $this->cart->raw()[$product->id] ?? 0;
@@ -38,7 +38,11 @@ class CartController extends Controller
         if ($already + $qty > $limit) {
             $qty = max(0, $limit - $already);
             if ($qty === 0) {
-                return back()->with('error', "You already have the maximum quantity of {$product->name} in your bag.");
+                if ($request->input('buy_now')) {
+                    return redirect()->route('checkout.show');
+                }
+
+                return $this->reply($request, "You already have the maximum quantity of {$product->name} in your bag.", false);
             }
         }
 
@@ -48,7 +52,17 @@ class CartController extends Controller
             return redirect()->route('checkout.show');
         }
 
-        return back()->with('success', "Added {$product->name} to your bag.");
+        return $this->reply($request, "Added {$product->name} to your bag.", true);
+    }
+
+    /** JSON for the in-page "add to bag", a redirect with a flash message otherwise. */
+    private function reply(Request $request, string $message, bool $ok)
+    {
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $message, 'count' => $this->cart->count()], $ok ? 200 : 422);
+        }
+
+        return back()->with($ok ? 'success' : 'error', $message);
     }
 
     public function update(Request $request, int $productId)

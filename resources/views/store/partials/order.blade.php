@@ -4,8 +4,16 @@
         <h3 style="margin:0">Order {{ $order->order_number }}</h3>
         <span class="status {{ $order->status }}">{{ $order->statusLabel() }}</span>
     </div>
+    @if($order->status !== 'cancelled')
+        @php($reached = array_search($order->status, ['pending', 'confirmed', 'shipped', 'delivered'], true))
+        <div class="steps" aria-label="Order progress">
+            @foreach(['Placed', 'Confirmed', 'Shipped', 'Delivered'] as $i => $step)
+                <div class="{{ $i <= $reached ? 'done' : '' }}">{{ $step }}</div>
+            @endforeach
+        </div>
+    @endif
     @foreach($order->items as $item)
-        <div class="mini"><span>{{ $item->product_name }} × {{ $item->quantity }}</span><span>@inr($item->line_total)</span></div>
+        <div class="sum" style="padding:4px 0"><div><span>{{ $item->product_name }} × {{ $item->quantity }}</span><span>@inr($item->line_total)</span></div></div>
     @endforeach
     <div class="sum" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
         <div><span>Subtotal</span><span>@inr($order->subtotal)</span></div>

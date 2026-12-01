@@ -6,16 +6,26 @@
         <span class="eyebrow">New season, new arrivals</span>
         <h1>{{ config('store.tagline') }}</h1>
         <p class="lead">Quality products at fair prices, from electronics and fashion to home essentials. Order online and pay in cash when it arrives.</p>
-        <a href="{{ route('shop') }}" class="btn">Shop all products</a>
-        <a href="{{ route('order.track') }}" class="btn ghost" style="margin-left:8px">Track an order</a>
+        <div class="actions">
+            <a href="{{ route('shop') }}" class="btn">Shop all products @include('store.partials.icon', ['i' => 'arrow', 's' => 18])</a>
+            <a href="{{ route('order.track') }}" class="btn ghost">Track an order</a>
+        </div>
     </div>
-    <div class="hero-art" aria-hidden="true"></div>
+    <div class="hero-art" aria-hidden="true">
+        @foreach($featured->take(2) as $i => $item)
+            <a href="{{ route('product.show', $item) }}" class="float f{{ $i + 1 }}" tabindex="-1">
+                <div class="img">@include('store.partials.image', ['item' => $item, 'alt' => ''])</div>
+                <b>{{ $item->name }}</b>
+                <span>@inr($item->price)</span>
+            </a>
+        @endforeach
+    </div>
 </div>
 
 <div class="wrap perks">
-    <div class="perk"><b>Cash on delivery</b>Pay when your order reaches you.</div>
-    <div class="perk"><b>Free delivery over @inr(config('store.free_shipping_minimum'))</b>Otherwise a flat @inr(config('store.shipping_fee')).</div>
-    <div class="perk"><b>Track any time</b>Use your order number and phone.</div>
+    <div class="perk"><span class="ico">@include('store.partials.icon', ['i' => 'cash'])</span><div><b>Cash on delivery</b>Pay in cash or UPI when it arrives.</div></div>
+    <div class="perk"><span class="ico">@include('store.partials.icon', ['i' => 'truck'])</span><div><b>Free delivery over @inr(config('store.free_shipping_minimum'))</b>Otherwise a flat @inr(config('store.shipping_fee')).</div></div>
+    <div class="perk"><span class="ico">@include('store.partials.icon', ['i' => 'pin'])</span><div><b>Track any time</b>With your order number and mobile.</div></div>
 </div>
 
 @if($categories->isNotEmpty())
@@ -25,7 +35,7 @@
         <div class="cats">
             @foreach($categories as $category)
                 <a class="cat" href="{{ route('shop.category', $category) }}">
-                    <div class="thumb">@include('store.partials.image', ['item' => $category, 'alt' => $category->name])</div>
+                    <div class="thumb">@include('store.partials.image', ['item' => $category, 'alt' => ''])</div>
                     <b>{{ $category->name }}</b>
                     <span>{{ $category->products_count }} {{ Str::plural('product', $category->products_count) }}</span>
                 </a>

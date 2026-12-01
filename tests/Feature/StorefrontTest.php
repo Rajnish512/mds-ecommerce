@@ -138,6 +138,18 @@ class StorefrontTest extends TestCase
             ->assertOk()->assertSee('12 MG Road');
     }
 
+    public function test_add_to_bag_answers_json_for_in_page_requests(): void
+    {
+        $p = $this->product(['stock' => 2]);
+
+        $this->postJson(route('cart.add', $p), ['quantity' => 2])
+            ->assertOk()->assertJson(['count' => 2]);
+        $this->postJson(route('cart.add', $p))
+            ->assertStatus(422)->assertJsonPath('count', 2);
+        $this->postJson(route('cart.add', $this->product(['stock' => 0])))
+            ->assertStatus(422);
+    }
+
     public function test_money_uses_indian_grouping(): void
     {
         $this->assertSame('₹499', Money::inr(499));

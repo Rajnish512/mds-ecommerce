@@ -3,7 +3,7 @@
 @section('title', 'Your bag')
 
 @section('content')
-<div class="wrap page-head"><h1 style="font-size:2rem;margin:0">Your bag</h1></div>
+<div class="wrap page-head"><h1>Your bag @if($lines->isNotEmpty())<span class="muted" style="font-size:1rem;font-weight:500">({{ $lines->sum('quantity') }} {{ Str::plural('item', $lines->sum('quantity')) }})</span>@endif</h1></div>
 
 <div class="wrap">
     @foreach($notices as $notice)<div class="flash warn">{{ $notice }}</div>@endforeach
@@ -22,14 +22,14 @@
     <div class="panel">
         @foreach($lines as $line)
             <div class="line">
-                <a href="{{ route('product.show', $line->product) }}" class="thumb">@include('store.partials.image', ['item' => $line->product, 'alt' => $line->product->name])</a>
+                <a href="{{ route('product.show', $line->product) }}" class="thumb" tabindex="-1" aria-hidden="true">@include('store.partials.image', ['item' => $line->product, 'alt' => ''])</a>
                 <div>
                     <h4><a href="{{ route('product.show', $line->product) }}">{{ $line->product->name }}</a></h4>
-                    <span class="muted" style="font-size:.88rem">@inr($line->product->price) each</span>
+                    <span class="each">@inr($line->product->price) each</span>
                     <div class="controls">
                         <form action="{{ route('cart.update', $line->product->id) }}" method="post">
                             @csrf @method('PATCH')
-                            <label for="qty-{{ $line->product->id }}" class="sr-only">Quantity</label>
+                            <label for="qty-{{ $line->product->id }}" class="sr-only">Quantity for {{ $line->product->name }}</label>
                             <select id="qty-{{ $line->product->id }}" name="quantity" class="input" onchange="this.form.submit()">
                                 @for($i = 1; $i <= min($line->product->stock, config('store.max_quantity_per_item')); $i++)
                                     <option value="{{ $i }}" @selected($i === $line->quantity)>Qty {{ $i }}</option>
@@ -55,8 +55,12 @@
             <div><span>Delivery</span><span>{{ $totals['shipping'] > 0 ? \App\Support\Money::inr($totals['shipping']) : 'Free' }}</span></div>
             <div class="total"><span>Total</span><span>@inr($totals['total'])</span></div>
         </div>
+        @php($min = (float) config('store.free_shipping_minimum'))
         @if($totals['shipping'] > 0)
-            <p class="note">Add @inr(config('store.free_shipping_minimum') - $totals['subtotal']) more for free delivery.</p>
+            <p class="note">Add <b>@inr($min - $totals['subtotal'])</b> more for free delivery.</p>
+            <div class="progress" aria-hidden="true"><i style="width: {{ min(100, round($totals['subtotal'] / $min * 100)) }}%"></i></div>
+        @else
+            <p class="note" style="color:var(--ok)">You've unlocked free delivery.</p>
         @endif
         <a href="{{ route('checkout.show') }}" class="btn block" style="margin-top:16px">Checkout</a>
         <a href="{{ route('shop') }}" class="btn ghost block" style="margin-top:10px">Continue shopping</a>

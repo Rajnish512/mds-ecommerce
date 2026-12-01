@@ -5,11 +5,11 @@
 
 @section('content')
 <div class="wrap page-head">
-    <div class="crumbs">
-        <a href="{{ route('home') }}">Home</a> /
-        <a href="{{ route('shop.category', $product->category) }}">{{ $product->category->name }}</a> /
-        {{ $product->name }}
-    </div>
+    <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ route('home') }}">Home</a><span>/</span>
+        <a href="{{ route('shop.category', $product->category) }}">{{ $product->category->name }}</a><span>/</span>
+        <span>{{ $product->name }}</span>
+    </nav>
 </div>
 
 <div class="wrap pdp">
@@ -27,7 +27,7 @@
         </div>
         <p class="tax">Inclusive of all taxes</p>
 
-        @if($product->short_description)<p style="margin-bottom:18px">{{ $product->short_description }}</p>@endif
+        @if($product->short_description)<p class="summary-text">{{ $product->short_description }}</p>@endif
 
         @if(! $product->inStock())
             <p class="stock out">Out of stock</p>
@@ -38,23 +38,23 @@
         @endif
 
         @if($product->inStock())
-        <form action="{{ route('cart.add', $product) }}" method="post" class="buy">
+        <form action="{{ route('cart.add', $product) }}" method="post" class="buy" data-add-to-bag>
             @csrf
             <label for="quantity" class="sr-only">Quantity</label>
-            <select id="quantity" name="quantity" class="input qty">
+            <select id="quantity" name="quantity" class="input">
                 @for($i = 1; $i <= min($product->stock, config('store.max_quantity_per_item')); $i++)
                     <option value="{{ $i }}">Qty {{ $i }}</option>
                 @endfor
             </select>
-            <button type="submit" class="btn">Add to bag</button>
-            <button type="submit" name="buy_now" value="1" class="btn accent">Buy now</button>
+            <button type="submit" class="btn">@include('store.partials.icon', ['i' => 'bag', 's' => 18]) Add to bag</button>
+            <button type="submit" name="buy_now" value="1" class="btn accent buy-now">Buy now</button>
         </form>
         @endif
 
         <div class="facts">
-            <span>✓ Cash on delivery available</span>
-            <span>✓ Free delivery on orders over @inr(config('store.free_shipping_minimum'))</span>
-            @if($product->sku)<span>SKU: {{ $product->sku }}</span>@endif
+            <span>@include('store.partials.icon', ['i' => 'cash', 's' => 18]) Cash on delivery available</span>
+            <span>@include('store.partials.icon', ['i' => 'truck', 's' => 18]) Free delivery on orders over @inr(config('store.free_shipping_minimum'))</span>
+            @if($product->sku)<span class="muted" style="font-size:.85rem">SKU: {{ $product->sku }}</span>@endif
         </div>
     </div>
 </div>
